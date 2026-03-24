@@ -1,0 +1,21 @@
+weight <- c(53, 88, 66, 91, 186, 115, 156, 179, 163, 57)
+height <- c(6.3, 5.7, 6.9, 4.7, 5.7, 7.5, 5.8, 6.1, 6.4, 4.8)
+
+relation <- lm(weight ~ height)
+
+new_data <- data.frame(height = 6.0)
+result <- predict(relation, new_data)
+
+cat('Predicted weight:', result, 'kg\n')
+
+png(file = "linear_regression.png")
+
+plot(height, weight,
+     col = 'blue',
+     main = 'Height & Weight Regression',
+     xlab = 'Height (feet)',
+     ylab = 'Weight (kg)')
+
+abline(relation, col = "red", lwd = 2)
+
+dev.off()

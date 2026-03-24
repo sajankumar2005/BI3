@@ -1,0 +1,26 @@
+# Input data
+ hours  <- c(1, 2, 3, 4, 5, 6, 7, 8)
+ result <- c(0, 0, 0, 0, 1, 1, 1, 1)
+ # Create dataframe
+ data <- data.frame(hours, result)
+ # Fit logistic regression model
+ model <- glm(result ~ hours, data = data, family = binomial)
+ # Summary of model
+ summary(model)
+ # Predicted probabilities
+ predicted_prob <- predict(model, type = 'response')
+ print(predicted_prob)
+ # Convert probabilities to class (0 or 1)
+ predicted_class <- ifelse(predicted_prob > 0.5, 1, 0)
+ print(predicted_class)
+ # Confusion matrix
+ table(Predicted = predicted_class, Actual = result)
+ # Plot data points
+ plot(data$hours, data$result,
+     xlab = 'Study Hours',
+     ylab = 'Result (0=Fail, 1=Pass)',
+     main = 'Logistic Regression — Study Hours vs Result',
+     pch = 16)
+ # Add logistic regression curve
+ curve(predict(model, data.frame(hours = x), type = 'response'),
+      add = TRUE, col = 'blue', lwd = 2)
